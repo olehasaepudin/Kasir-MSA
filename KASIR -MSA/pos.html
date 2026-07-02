@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MSA PHOTOBOOTH - Pos</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <h1>MSA PHOTOBOOTH</h1>
+      <small id="sidebarEvent">Kasir Transaksi</small>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="pos.html" class="active">
+        <span class="icon">🏠</span>
+        <span>Transaksi</span>
+      </a>
+      <a href="riwayat.html">
+        <span class="icon">📋</span>
+        <span>Riwayat</span>
+      </a>
+      <a href="#" onclick="bukaPengaturan()" style="margin-top:auto">
+        <span class="icon">⚙️</span>
+        <span>Pengaturan</span>
+      </a>
+      <a href="#" onclick="logout()">
+        <span class="icon">🚪</span>
+        <span>Keluar</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Main -->
+  <div class="main">
+    <div class="page-header" style="display:flex;justify-content:space-between;align-items:center">
+      <div>
+        <h2 id="pageTitle">Transaksi Baru</h2>
+        <p id="pageSubtitle">Masukkan data transaksi photobooth</p>
+      </div>
+      <button class="btn btn-sm btn-accent" onclick="bukaPengaturan()">⚙️ Event</button>
+    </div>
+
+    <div class="content">
+
+      <!-- Jenis Pembayaran -->
+      <div class="form-section">
+        <div class="form-section-title">Jenis Pembayaran</div>
+        <div class="radio-group">
+          <label class="radio-label selected" id="cashLabel" onclick="selectPayment('cash')">
+            <input type="radio" name="pembayaran" value="cash" checked>
+            <span class="radio-dot"></span>
+            <span class="radio-text">
+              Cash
+              <span class="badge-radio badge-cash">Tunai</span>
+            </span>
+          </label>
+          <label class="radio-label" id="qrisLabel" onclick="selectPayment('qris')">
+            <input type="radio" name="pembayaran" value="qris">
+            <span class="radio-dot"></span>
+            <span class="radio-text">
+              QRIS
+              <span class="badge-radio badge-qris">Digital</span>
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Jumlah Orang -->
+      <div class="form-section">
+        <div class="form-section-title">Jumlah Orang</div>
+        <div class="counter-wrap">
+          <button class="counter-btn" onclick="decrement()">−</button>
+          <span class="counter-value" id="jumlahOrang">0</span>
+          <button class="counter-btn" onclick="increment()">+</button>
+        </div>
+        <div class="counter-note" id="counterNote">Masukkan jumlah orang yang berfoto</div>
+      </div>
+
+      <!-- Ukuran Cetak -->
+      <div class="form-section">
+        <div class="form-section-title">Ukuran Cetak</div>
+        <div class="radio-group">
+          <label class="radio-label selected" id="stripLabel" onclick="selectCetak('strip')">
+            <input type="radio" name="cetak" value="strip" checked>
+            <span class="radio-dot"></span>
+            <span>Strip (2R)</span>
+          </label>
+          <label class="radio-label" id="frLabel" onclick="selectCetak('4r')">
+            <input type="radio" name="cetak" value="4r">
+            <span class="radio-dot"></span>
+            <span>4R</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Harga -->
+      <div class="form-section">
+        <div class="form-section-title">Harga</div>
+        <table class="price-table">
+          <tr>
+            <td class="label">Harga / Orang</td>
+            <td><span id="displayHarga">Rp5.000</span></td>
+          </tr>
+          <tr>
+            <td class="label">Jumlah Orang</td>
+            <td id="displayJumlahAsli">0 Orang</td>
+          </tr>
+          <tr id="pembulatanRow">
+            <td class="label">Dibulatkan Menjadi</td>
+            <td id="displayJumlahBulat" style="color:var(--accent)">0 Orang</td>
+          </tr>
+          <tr class="divider"></tr>
+          <tr class="total">
+            <td class="label">Total Bayar</td>
+            <td><span class="total-amount" id="displayTotal">Rp0</span></td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- Tombol Simpan -->
+      <button class="btn btn-primary" onclick="simpanTransaksi()" id="btnSimpan">
+        💾 SIMPAN TRANSAKSI
+      </button>
+
+      <!-- Contoh Perhitungan -->
+      <div class="form-section" style="margin-top:16px">
+        <div class="form-section-title">Contoh Perhitungan</div>
+        <table class="examples-table" id="contohTable">
+          <thead>
+            <tr>
+              <th>Jumlah Orang</th>
+              <th>Yang Dibayar</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>2 Orang</td><td>Rp10.000</td></tr>
+            <tr><td>2</td><td>2 Orang</td><td>Rp10.000</td></tr>
+            <tr><td>3</td><td>4 Orang</td><td>Rp20.000</td></tr>
+            <tr><td>4</td><td>4 Orang</td><td>Rp20.000</td></tr>
+            <tr><td>5</td><td>6 Orang</td><td>Rp30.000</td></tr>
+            <tr><td>6</td><td>6 Orang</td><td>Rp30.000</td></tr>
+            <tr><td>7</td><td>8 Orang</td><td>Rp40.000</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Receipt Modal -->
+  <div class="dialog-overlay" id="receiptModal">
+    <div class="modal" style="max-width:340px">
+      <div style="text-align:center;margin-bottom:16px">
+        <div style="font-size:12px;color:var(--text-light)">STRUK PEMBAYARAN</div>
+        <div style="font-size:48px;font-weight:800;color:var(--primary);letter-spacing:4px;margin:6px 0" id="receiptAntrian">#001</div>
+        <div style="font-size:11px;color:var(--text-light)">Simpan struk ini sebagai bukti</div>
+      </div>
+      <div id="receiptContent" style="border-top:1px dashed var(--border);padding-top:12px;margin-bottom:16px;font-size:13px">
+        <div style="display:flex;justify-content:space-between;padding:4px 0"><span style="color:var(--text-light)">Event</span><span id="rEvent">-</span></div>
+        <div style="display:flex;justify-content:space-between;padding:4px 0"><span style="color:var(--text-light)">Tanggal</span><span id="rTanggal">-</span></div>
+        <div style="display:flex;justify-content:space-between;padding:4px 0"><span style="color:var(--text-light)">Jam</span><span id="rJam">-</span></div>
+        <div style="display:flex;justify-content:space-between;padding:4px 0"><span style="color:var(--text-light)">Pembayaran</span><span id="rPembayaran">-</span></div>
+        <div style="display:flex;justify-content:space-between;padding:4px 0"><span style="color:var(--text-light)">Jumlah Orang</span><span id="rOrang">-</span></div>
+        <div style="display:flex;justify-content:space-between;padding:4px 0"><span style="color:var(--text-light)">Ukuran Cetak</span><span id="rCetak">-</span></div>
+        <div style="border-top:2px solid var(--primary);margin-top:8px;padding-top:8px;display:flex;justify-content:space-between;font-size:16px;font-weight:700">
+          <span>Total</span>
+          <span id="rTotal" style="color:var(--accent)">Rp0</span>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-primary" onclick="cetakStruk()" style="flex:1">🖨️ Cetak</button>
+        <button class="btn btn-sm" style="background:var(--border);color:var(--text);padding:12px 20px" onclick="tutupStruk()">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="dialog-overlay" id="settingsModal">
+    <div class="dialog">
+      <h3>⚙️ Pengaturan</h3>
+      <div class="form-group">
+        <label>Nama Event / Acara</label>
+        <input type="text" id="inputEventName" placeholder="Contoh: MSA Fair 2026">
+      </div>
+      <div class="form-group">
+        <label>Password Admin</label>
+        <input type="text" id="inputPassword" placeholder="Password baru (kosongkan jika tidak diganti)">
+      </div>
+      <div class="dialog-actions">
+        <button class="btn btn-sm" style="background:var(--border);color:var(--text)" onclick="tutupPengaturan()">Batal</button>
+        <button class="btn btn-sm btn-primary" onclick="simpanPengaturan()">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/pos.js"></script>
+</body>
+</html>

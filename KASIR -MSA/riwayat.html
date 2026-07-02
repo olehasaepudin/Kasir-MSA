@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MSA PHOTOBOOTH - Riwayat</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <h1>MSA PHOTOBOOTH</h1>
+      <small>Kasir Transaksi</small>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="pos.html">
+        <span class="icon">🏠</span>
+        <span>Transaksi</span>
+      </a>
+      <a href="riwayat.html" class="active">
+        <span class="icon">📋</span>
+        <span>Riwayat</span>
+      </a>
+      <a href="#" onclick="bukaPengaturan()" style="margin-top:auto">
+        <span class="icon">⚙️</span>
+        <span>Pengaturan</span>
+      </a>
+      <a href="#" onclick="logout()">
+        <span class="icon">🚪</span>
+        <span>Keluar</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Main -->
+  <div class="main">
+    <div class="page-header">
+      <h2>Riwayat Transaksi</h2>
+      <p>Rekap transaksi photobooth</p>
+    </div>
+
+    <div class="content" style="max-width:1200px">
+
+      <!-- Stats -->
+      <div class="stats-grid" id="statsGrid">
+        <div class="stat-card stat-cash">
+          <div class="stat-label">Total Cash</div>
+          <div class="stat-value" id="statCash">Rp0</div>
+        </div>
+        <div class="stat-card stat-qris">
+          <div class="stat-label">Total QRIS</div>
+          <div class="stat-value" id="statQris">Rp0</div>
+        </div>
+        <div class="stat-card stat-total">
+          <div class="stat-label">Total Keseluruhan</div>
+          <div class="stat-value" id="statTotal">Rp0</div>
+        </div>
+        <div class="stat-card stat-count">
+          <div class="stat-label">Jumlah Transaksi</div>
+          <div class="stat-value" id="statCount">0</div>
+        </div>
+      </div>
+
+      <!-- Filter -->
+      <div class="filter-bar">
+        <span class="filter-label">Filter Tanggal</span>
+        <input type="date" id="dateFrom">
+        <span style="color:var(--text-light)">s/d</span>
+        <input type="date" id="dateTo">
+        <button class="btn btn-sm btn-primary" onclick="loadRiwayat()">Cari</button>
+        <button class="btn btn-sm" style="background:var(--border);color:var(--text)" onclick="resetFilter()">Reset</button>
+        <button class="btn btn-sm btn-accent" onclick="exportExcel()" style="margin-left:auto">📥 Export Excel</button>
+        <button class="btn btn-sm btn-primary" onclick="exportPDF()">📄 Export PDF</button>
+        <button class="btn btn-sm btn-danger" onclick="bukaHapusSemua()">🗑️ Hapus Semua</button>
+      </div>
+
+      <!-- Table -->
+      <div class="history-table-wrap" id="trxContainer">
+        <div class="loading">
+          <div class="spinner"></div>
+          Memuat riwayat...
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Dialog -->
+  <div class="dialog-overlay" id="deleteDialog">
+    <div class="dialog">
+      <h3>Hapus Transaksi</h3>
+      <p>Apakah kamu yakin ingin menghapus transaksi ini? Tindakan ini tidak bisa dibatalkan.</p>
+      <div class="dialog-actions">
+        <button class="btn btn-sm" style="background:var(--border);color:var(--text)" onclick="closeDialog()">Batal</button>
+        <button class="btn btn-sm btn-danger" id="confirmDeleteBtn" onclick="confirmDelete()">Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete All Confirmation Dialog -->
+  <div class="dialog-overlay" id="deleteAllDialog">
+    <div class="dialog">
+      <h3>Hapus Semua Transaksi</h3>
+      <p>Apakah kamu yakin ingin menghapus <strong>semua</strong> transaksi? Tindakan ini tidak bisa dibatalkan.</p>
+      <div class="dialog-actions">
+        <button class="btn btn-sm" style="background:var(--border);color:var(--text)" onclick="tutupHapusSemua()">Batal</button>
+        <button class="btn btn-sm btn-danger" id="confirmDeleteAllBtn" onclick="confirmDeleteAll()">Hapus Semua</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="dialog-overlay" id="settingsModal">
+    <div class="dialog">
+      <h3>⚙️ Pengaturan</h3>
+      <div class="form-group">
+        <label>Nama Event / Acara</label>
+        <input type="text" id="inputEventName" placeholder="Contoh: MSA Fair 2026">
+      </div>
+      <div class="form-group">
+        <label>Password Admin</label>
+        <input type="text" id="inputPassword" placeholder="Password baru (kosongkan jika tidak diganti)">
+      </div>
+      <div class="dialog-actions">
+        <button class="btn btn-sm" style="background:var(--border);color:var(--text)" onclick="tutupPengaturan()">Batal</button>
+        <button class="btn btn-sm btn-primary" onclick="simpanPengaturan()">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/riwayat.js"></script>
+</body>
+</html>

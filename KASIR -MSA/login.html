@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MSA PHOTOBOOTH - Login</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body { display: flex; align-items: center; justify-content: center; min-height: 100vh; background: #F1F5F9; }
+    .login-wrap { width: 100%; max-width: 400px; padding: 20px; }
+    .login-box { background: white; border-radius: 12px; padding: 36px 32px; box-shadow: 0 4px 24px rgba(0,0,0,0.12); }
+    .login-box h1 { font-size: 22px; color: var(--primary); text-align: center; margin-bottom: 4px; }
+    .login-box p { font-size: 13px; color: var(--text-light); text-align: center; margin-bottom: 28px; }
+    .login-box .form-group { margin-bottom: 16px; }
+    .login-box .form-group label { display: block; font-size: 13px; font-weight: 500; color: var(--text-light); margin-bottom: 4px; }
+    .login-box .form-group input { width: 100%; padding: 12px 14px; border: 2px solid var(--border); border-radius: 8px; font-size: 15px; outline: none; transition: border 0.2s; }
+    .login-box .form-group input:focus { border-color: var(--primary); }
+    .login-box .btn { width: 100%; padding: 12px; font-size: 15px; margin-top: 8px; }
+    .login-error { color: #EF4444; font-size: 13px; text-align: center; margin-top: 10px; display: none; }
+    .login-logo { text-align: center; margin-bottom: 20px; }
+    .login-logo .logo-icon { font-size: 48px; }
+    .login-logo small { display: block; color: var(--text-light); font-size: 11px; margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <div class="login-wrap">
+    <div class="login-box">
+      <div class="login-logo">
+        <div class="logo-icon">📸</div>
+        <h1>MSA PHOTOBOOTH</h1>
+        <small>Kasir Transaksi</small>
+      </div>
+      <p>Masukkan password untuk melanjutkan</p>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="passwordInput" placeholder="Masukkan password..." onkeydown="if(event.key==='Enter')login()">
+      </div>
+      <button class="btn btn-primary" onclick="login()">🔑 Masuk</button>
+      <div class="login-error" id="loginError">Password salah!</div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

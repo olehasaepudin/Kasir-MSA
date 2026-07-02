@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MSA PHOTOBOOTH</title>
+  <script>
+    if (sessionStorage.getItem('msa_logged_in')) {
+      window.location.href = 'pos.html';
+    } else {
+      window.location.href = 'login.html';
+    }
+  </script>
+</head>
+<body>
+  <p style="font-family:sans-serif;padding:40px;text-align:center">Mengalihkan...</p>
+</body>
+</html>
